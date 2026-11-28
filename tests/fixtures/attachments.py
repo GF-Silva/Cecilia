@@ -9,6 +9,7 @@ from cecilia.services import AttachmentService
 from cecilia.models import Attachment, Message, Chat, AttachmentCreate
 from cecilia.use_cases import AttachmentCreateUseCase
 from cecilia.extractors import FileMetadata
+from cecilia.core.exceptions import SimulatedError
 
 @pytest.fixture
 def fake_attachment_repo():
@@ -69,6 +70,8 @@ def attachment_invalid():
 class CreateUseCaseFixture:
     create_use_case: AttachmentCreateUseCase
     gen_files: list
+    gen_valid_files: list
+    gen_invalid_files: list
     create_facade: Any
     file_metada_extractor: Any
     validation_policy_dispatcher: Any
@@ -84,16 +87,28 @@ def attachment_create_use_case(mocker, chat, message, attachment, file):
         user_id: int = 1,
         gen_chat: Chat | None = None,
         gen_message: Message | None = None,
-        gen_files: list | None = None
+        gen_valid_files: list | None = None,
+        valid_files_range: int = 1,
+        gen_invalid_files: list | None = None,
+        invalid_files_range: int = 0
     ):
         gen_chat=gen_chat if gen_chat else chat()
         gen_message=gen_message if gen_message else message()
-        gen_files = gen_files if gen_files else [
+
+        gen_valid_files = gen_valid_files if gen_valid_files else [
             next(file(
                 mime_type='image/png',
                 type='png'
-            ))
+            )) for _ in range(valid_files_range)
         ]
+        gen_invalid_files = gen_invalid_files if gen_invalid_files else [
+            next(file(
+                mime_type='application/json',
+                type='json'
+            )) for _ in range(invalid_files_range)
+        ]
+
+        gen_files = gen_valid_files + gen_invalid_files
 
         mock_create_facade = mocker.MagicMock()
         mock_file_metada_extractor = mocker.MagicMock()
@@ -107,6 +122,8 @@ def attachment_create_use_case(mocker, chat, message, attachment, file):
                 size=gen_file.size
             ) for gen_file in gen_files
         ]
+
+        mock_validation_policy_dispatcher.side_effect = [None for _ in gen_valid_files] + [SimulatedError() for _ in gen_invalid_files]
 
         mock_service.create_list.return_value = [
             attachment(
@@ -130,6 +147,8 @@ def attachment_create_use_case(mocker, chat, message, attachment, file):
         return CreateUseCaseFixture(
             create_use_case=create_use_case,
             gen_files=gen_files,
+            gen_invalid_files=gen_invalid_files,
+            gen_valid_files=gen_valid_files,
             create_facade=mock_create_facade,
             file_metada_extractor=mock_file_metada_extractor,
             validation_policy_dispatcher=mock_validation_policy_dispatcher,

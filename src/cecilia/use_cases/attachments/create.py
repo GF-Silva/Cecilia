@@ -33,7 +33,10 @@ class AttachmentCreateUseCase:
 
         attachments_create: list[AttachmentCreate] = []
         for file in payload.files:
-            attachments_create.append(await self._handle_file(file=file, message_id=payload.message_id))
+            try:
+                attachments_create.append(await self._handle_file(file=file, message_id=payload.message_id))
+
+            except: continue
 
         db_attachments = self.service.create_list(
             message_id=payload.message_id,
@@ -44,7 +47,7 @@ class AttachmentCreateUseCase:
 
     async def _handle_file(self, file: File, message_id: int):
         file_metadata = self.file_metada_extractor(file=file.stream)
-                    
+    
         self.validation_policy_dispatcher(
             file=file.stream,
             mime_type=file_metadata.mime_type,
