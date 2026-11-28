@@ -4,6 +4,7 @@ from .create_old import CreateAttachmentsUseCase
 from .show import AttachmentShowUseCase
 from .payloads import AttachmentShowPayload, AttachmentCreatePayload, File
 from .create import AttachmentCreateUseCase
+from .responses import AttachmentCreateResponse, AttachmentCreateFailedFileResponse
 
 __all__ = [
     'AttachmentDeleteUseCase',
@@ -14,5 +15,7 @@ __all__ = [
     'AttachmentDeleteUseCaseDep',
     'AttachmentCreateUseCase',
     'AttachmentCreatePayload',
-    'File'
+    'File',
+    'AttachmentCreateResponse',
+    'AttachmentCreateFailedFileResponse'
 ]

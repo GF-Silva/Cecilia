@@ -7,7 +7,7 @@ from typing import Any
 from tests.fakes.repositories import FakeAttachmentRepository
 from cecilia.services import AttachmentService
 from cecilia.models import Attachment, Message, Chat, AttachmentCreate
-from cecilia.use_cases import AttachmentCreateUseCase
+from cecilia.use_cases import AttachmentCreateUseCase, File
 from cecilia.extractors import FileMetadata
 from cecilia.core.exceptions import SimulatedError
 
@@ -80,6 +80,7 @@ class CreateUseCaseFixture:
     gen_chat: Chat
     gen_message: Message
     user_id: int
+    files_payload: list
 
 @pytest.fixture
 def attachment_create_use_case(mocker, chat, message, attachment, file):
@@ -133,7 +134,12 @@ def attachment_create_use_case(mocker, chat, message, attachment, file):
                 message_id=gen_message.id, 
                 public_filename=file.public_filename, 
                 is_valid=True
-            ) for id, file in enumerate(gen_files, 1)
+            ) for id, file in enumerate(gen_valid_files, 1)
+        ]
+
+        files_payload = [
+            File(id=i, stream=file.stream, filename=file.public_filename) 
+            for i, file in enumerate(gen_files)
         ]
 
         create_use_case = AttachmentCreateUseCase(
@@ -156,7 +162,8 @@ def attachment_create_use_case(mocker, chat, message, attachment, file):
             r2_integration=mock_r2_integration,
             gen_chat=gen_chat,
             gen_message=gen_message,
-            user_id=user_id
+            user_id=user_id,
+            files_payload=files_payload
         )
     
     return _factory

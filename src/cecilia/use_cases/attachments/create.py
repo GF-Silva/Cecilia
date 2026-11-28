@@ -5,6 +5,7 @@ from cecilia.services import AttachmentService
 from cecilia.models import AttachmentCreate, AttachmentPublic
 from cecilia.integrations import R2
 from .payloads import AttachmentCreatePayload, File
+from .responses import AttachmentCreateResponse, AttachmentCreateFailedFileResponse
 from pydantic import TypeAdapter
 
 class AttachmentCreateUseCase:
@@ -24,7 +25,7 @@ class AttachmentCreateUseCase:
         self.service=service
         self.r2_integration=r2_integration
     
-    async def __call__(self, payload: AttachmentCreatePayload):
+    async def __call__(self, payload: AttachmentCreatePayload) -> AttachmentCreateResponse:
         self.create_facade(
             user_id=payload.user_id,
             chat_id=payload.chat_id,
@@ -32,18 +33,23 @@ class AttachmentCreateUseCase:
         )
 
         attachments_create: list[AttachmentCreate] = []
+        failed_files: list[AttachmentCreateFailedFileResponse] = []
         for file in payload.files:
             try:
-                attachments_create.append(await self._handle_file(file=file, message_id=payload.message_id))
+                attachment_create = await self._handle_file(file=file, message_id=payload.message_id)
+                attachments_create.append(attachment_create)
 
-            except: continue
+            except: failed_files.append(AttachmentCreateFailedFileResponse.model_validate(file.model_dump()))
 
         db_attachments = self.service.create_list(
             message_id=payload.message_id,
             attachments=attachments_create
         )
 
-        return self._ADAPTER.validate_python(db_attachments)
+        return AttachmentCreateResponse(
+            successful_files=self._ADAPTER.validate_python(db_attachments),
+            failed_files=failed_files
+        )
 
     async def _handle_file(self, file: File, message_id: int):
         file_metadata = self.file_metada_extractor(file=file.stream)
