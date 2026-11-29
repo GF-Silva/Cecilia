@@ -5,7 +5,8 @@ from cecilia.use_cases import (
     AttachmentCreateResponse, 
     File as AttachmentFile,
     AttachmentShowPayload,
-    AttachmentShowUseCaseDep
+    AttachmentShowUseCaseDep,
+    AttachmentDeleteUseCaseDep
 )
 from fastapi import APIRouter, UploadFile, File
 from typing import cast
@@ -20,10 +21,10 @@ async def create_attachment(
     user_id: int,
     message_id: int,
     chat_id: uuid.UUID,
-    create_attachments_use_case: AttachmentCreateUseCaseDep,
+    create_use_case: AttachmentCreateUseCaseDep,
     files: list[UploadFile] = File(...)
 ):
-    return await create_attachments_use_case(
+    return await create_use_case(
         payload=AttachmentCreatePayload(
             user_id=user_id,
             chat_id=chat_id,
@@ -39,22 +40,30 @@ async def create_attachment(
     )
 
 # TODO: Re-add delete use case
-# @router.delete("/{attachment_id}", response_model=BaseResponse)
-# async def delete_attachment(
-#     attachment_id: int, 
-#     message_id: int, 
-#     delete_attachment_use_case: AttachmentCreateUseCaseDep
-# ):
-#     await delete_attachment_use_case(attachment_id=attachment_id, message_id=message_id)
+@router.delete("/{attachment_id}", response_model=BaseResponse)
+async def delete_attachment(
+    chat_id: uuid.UUID,
+    user_id: int,
+    message_id: int,
+    attachment_id: int,
+    delete_use_case: AttachmentDeleteUseCaseDep
+):
+    db_attachment_deleted = await delete_use_case(payload=AttachmentShowPayload(
+        chat_id=chat_id,
+        user_id=user_id,
+        message_id=message_id,
+        attachment_id=attachment_id
+    ))
 
-    # return BaseResponse(
-    #     title='Attachment deleted with success',
-    #     message=f'The attachment {attachment_id} from the message {message_id} was deleted with success',
-    #     values={
-    #         'attachment_id': attachment_id,
-    #         'message_id': message_id
-    #     }
-    # )
+    return BaseResponse(
+        title='Attachment deleted with success',
+        message=f'The attachment {attachment_id} from the message {message_id} was deleted with success',
+        values={
+            'attachment_id': attachment_id,
+            'message_id': message_id,
+            'attachment_data': db_attachment_deleted
+        }
+    )
 
 @router.get("/{attachment_id}", response_model=AttachmentPublic)
 def get_attachment_data(
