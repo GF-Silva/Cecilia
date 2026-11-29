@@ -54,7 +54,7 @@ class AttachmentCreateUseCase:
     async def _handle_file(self, file: File, message_id: int):
         file_metadata = self.file_metada_extractor(file=file.stream)
     
-        self.validation_policy_dispatcher(
+        await self.validation_policy_dispatcher(
             file=file.stream,
             mime_type=file_metadata.mime_type,
             size=file_metadata.size
