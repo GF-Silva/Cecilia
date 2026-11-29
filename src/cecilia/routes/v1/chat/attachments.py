@@ -1,12 +1,13 @@
-from cecilia.models.attachment_model import AttachmentPublic
-from cecilia.use_cases.attachments import (
+from cecilia.models import AttachmentPublic
+from cecilia.use_cases import (
     AttachmentCreateUseCaseDep, 
     AttachmentCreatePayload, 
     AttachmentCreateResponse, 
-    File as AttachmentFile
+    File as AttachmentFile,
+    AttachmentShowPayload,
+    AttachmentShowUseCaseDep
 )
 from fastapi import APIRouter, UploadFile, File
-from cecilia.services import AttachmentServiceDep
 from typing import cast
 from cecilia.core.responses import BaseResponse
 from typing import BinaryIO
@@ -57,10 +58,15 @@ async def create_attachment(
 
 @router.get("/{attachment_id}", response_model=AttachmentPublic)
 def get_attachment_data(
-    attachment_id: int,
+    chat_id: uuid.UUID,
+    user_id: int,
     message_id: int,
-    attachment_service: AttachmentServiceDep
+    attachment_id: int,
+    show_use_case: AttachmentShowUseCaseDep
 ):
-    db_attachment = attachment_service.show(attachment_id, message_id)
-
-    return db_attachment
+    return show_use_case(payload=AttachmentShowPayload(
+        chat_id=chat_id,
+        user_id=user_id,
+        message_id=message_id,
+        attachment_id=attachment_id
+    ))
