@@ -1,13 +1,12 @@
-from cecilia.repositories import AttachmentRepository, MessageRepository
+from cecilia.repositories import AttachmentRepository
 from cecilia.models.attachment_model import AttachmentCreate, AttachmentUpdate
-from cecilia.models.tables import Attachment, Message
+from cecilia.models.tables import Attachment
 from collections.abc import Sequence
 from cecilia.core.exceptions import NotFoundError, RuleError
 
 class AttachmentService:
-    def __init__(self, attachment_repository: AttachmentRepository, message_repository: MessageRepository):
+    def __init__(self, attachment_repository: AttachmentRepository):
         self.attachment_repository = attachment_repository
-        self.message_repository = message_repository
 
     def show(self, id: int, message_id: int) -> Attachment:
         attachment = self.attachment_repository.show(id=id, message_id=message_id)
@@ -23,24 +22,20 @@ class AttachmentService:
     def index(self, offset: int = 0, limit: int = 100) -> Sequence[Attachment]:
         return self.attachment_repository.index(offset, limit)
 
-    def create(self, attachment: AttachmentCreate, message_id: int) -> Attachment:
-        message = self.message_repository.show(id=message_id)
-        if not message: raise RuleError(message='Message not found for the given message_id',values={"message_id": message_id})
-        self.validate_message_role(message)
+    def create(self, attachment: AttachmentCreate, is_user: bool) -> Attachment:
+        self.validate_message_role(is_user)
         return self.attachment_repository.create(attachment)
 
-    def create_list(self, attachments: list[AttachmentCreate], message_id: int) -> list[Attachment]:
-        message = self.message_repository.show(id=message_id)
-        if not message: raise RuleError(message='Message not found for the given message_id',values={"message_id": message_id})
-        self.validate_message_role(message)
+    def create_list(self, attachments: list[AttachmentCreate], is_user: bool) -> list[Attachment]:
+        self.validate_message_role(is_user)
         return self.attachment_repository.create_list(attachments)
 
-    def validate_message_role(self, message: Message):
-        if not message.is_user:
+    def validate_message_role(self, is_user: bool):
+        if not is_user:
             raise RuleError(
                 message = 'Attachments can only be added to user messages',
                 values={
-                    "message_role": 'user' if message.is_user else 'assistant'
+                    "message_role": 'user' if is_user else 'assistant'
                 }
             )
 

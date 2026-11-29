@@ -4,21 +4,13 @@ import uuid
 from dataclasses import dataclass
 from typing import Any
 
+# TODO: Clenup and remove the FakeRepo
 from tests.fakes.repositories import FakeAttachmentRepository
 from cecilia.services import AttachmentService
 from cecilia.models import Attachment, Message, Chat, AttachmentCreate
 from cecilia.use_cases import AttachmentCreateUseCase, File
 from cecilia.extractors import FileMetadata
 from cecilia.core.exceptions import SimulatedError
-
-@pytest.fixture
-def fake_attachment_repo():
-    return FakeAttachmentRepository()
-
-@pytest.fixture
-def attachment_service(fake_attachment_repo, mocker): # TODO: Substituir esse repo por um veridico
-    mock_message_repo = mocker.MagicMock()
-    return AttachmentService(attachment_repository=fake_attachment_repo, message_repository=mock_message_repo)
 
 @pytest.fixture
 def attachment_create():
@@ -113,7 +105,7 @@ def attachment_create_use_case(mocker, chat, message, attachment, file):
 
         mock_create_facade = mocker.MagicMock()
         mock_file_metada_extractor = mocker.MagicMock()
-        mock_validation_policy_dispatcher = mocker.MagicMock()
+        mock_validation_policy_dispatcher = mocker.AsyncMock()
         mock_service = mocker.MagicMock()
         mock_r2_integration = mocker.AsyncMock()
 

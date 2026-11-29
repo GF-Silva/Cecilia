@@ -1,8 +1,6 @@
 from .completions.send_chat_messages_use_case import SendChatMessagesUseCase
 from .dependencies import SendChatMessagesUseCaseDep
 from .attachments import (
-    CreateAttachmentsUseCaseDep, 
-    CreateAttachmentsUseCase, 
     AttachmentDeleteUseCase,
     AttachmentShowUseCase,
     AttachmentShowPayload,
@@ -10,13 +8,12 @@ from .attachments import (
     AttachmentCreatePayload,
     File,
     AttachmentCreateResponse,
-    AttachmentCreateFailedFileResponse
+    AttachmentCreateFailedFileResponse,
+    AttachmentCreateUseCaseDep
 )
 
 __all__ = [
-    'CreateAttachmentsUseCaseDep',
     'SendChatMessagesUseCase',
-    'CreateAttachmentsUseCase',
     'SendChatMessagesUseCaseDep',
     'AttachmentDeleteUseCase',
     'AttachmentShowUseCase',
@@ -25,5 +22,6 @@ __all__ = [
     'AttachmentCreateUseCase',
     'File',
     'AttachmentCreateResponse',
-    'AttachmentCreateFailedFileResponse'
+    'AttachmentCreateFailedFileResponse',
+    'AttachmentCreateUseCaseDep'
 ]

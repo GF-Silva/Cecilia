@@ -1,5 +1,5 @@
 from PIL import Image, UnidentifiedImageError
-from io import BufferedIOBase
+from typing import BinaryIO
 from typing import cast, BinaryIO
 from .errors import FileError, InvalidFileError, FileTooBigError, EmptyFileError
 
@@ -7,7 +7,7 @@ from .errors import FileError, InvalidFileError, FileTooBigError, EmptyFileError
 class ImageValidator:
     def __call__(
         self,
-        stream: BufferedIOBase
+        stream: BinaryIO
     ):
         stream.seek(0)
 

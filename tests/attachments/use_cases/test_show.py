@@ -37,7 +37,6 @@ def test_access_success(mocker, attachment, chat, message):
 
 def test_access_stops_if_facade_error(mocker, attachment, chat, message):
     # Generarions
-    gen_attachment = attachment()
     gen_chat = chat()
     gen_message = message(chat_id=gen_chat.id, is_user=True)
 

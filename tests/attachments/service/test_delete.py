@@ -13,7 +13,6 @@ def test_delete_success(attachment, mocker):
 
     # Creating instances
     attachment_service = AttachmentService(
-        message_repository=mock_message_repo,
         attachment_repository=mock_attachment_repo
     )
 
@@ -30,7 +29,6 @@ def test_delete_error_not_found(mocker):
 
     # Creating instances
     attachment_service = AttachmentService(
-        message_repository=mock_message_repo,
         attachment_repository=mock_attachment_repo
     )
 

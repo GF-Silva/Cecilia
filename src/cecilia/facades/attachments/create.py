@@ -1,6 +1,12 @@
 from cecilia.policies import AttachmentsAccessPolicy, MessageAccessPolicy, ChatAccessPolicy
 from cecilia.services import AttachmentService, ChatService, MessageService
+from cecilia.models import Message
 import uuid
+from dataclasses import dataclass
+
+@dataclass
+class AttachmentCreateFacadeResponse:
+    message: Message
 
 class AttachmentCreateFacade:
     def __init__(
@@ -23,6 +29,8 @@ class AttachmentCreateFacade:
         user_id: int,
         chat_id: uuid.UUID,
         message_id: int
-    ):
+    ) -> AttachmentCreateFacadeResponse:
         # This is just a placeholder class, so the tests works while it is not finished
-        return
+        return AttachmentCreateFacadeResponse(
+            message=self.message_service.show(id=message_id, chat_id=chat_id)
+        )

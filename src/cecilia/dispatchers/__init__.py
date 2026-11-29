@@ -1,1 +1,1 @@
-from .attachments import AttachmentValidationPolicyDispatcher
+from .attachments import AttachmentValidationPolicyDispatcher, AttachmentValidationPolicyDispatcherDep

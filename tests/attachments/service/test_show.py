@@ -15,8 +15,7 @@ def test_show_success(mocker, attachment):
 
     # Creating instances
     attachment_service = AttachmentService(
-        attachment_repository=mock_attachment_repo,
-        message_repository=mock_message_repo
+        attachment_repository=mock_attachment_repo
     )
 
     result = attachment_service.show(message_id=gen_attachment.message_id, id=gen_attachment.id)
@@ -33,9 +32,7 @@ def test_show_returns_not_found(mocker):
 
     # Creating instances
     attachment_service = AttachmentService(
-        attachment_repository=mock_attachment_repo,
-        message_repository=mock_message_repo
-    
+        attachment_repository=mock_attachment_repo
     )
     
     # Testing

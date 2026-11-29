@@ -1,2 +1,3 @@
 from .audio import AttachmentAudioValidationPolicy
 from .image import AttachmentImageValidationPolicy
+from .dependencies import AttachmentAudioValidationPolicyDep, AttachmentImageValidationPolicyDep

@@ -11,18 +11,13 @@ from cecilia.repositories import (
     ReasoningRepositoryDep
 )
 
-def get_attachment_service(
-    attachment_repo: AttachmentRepositoryDep,
-    message_repo: MessageRepositoryDep
-):
-    return AttachmentService(attachment_repository=attachment_repo, message_repository=message_repo)
+def get_attachment_service(attachment_repo: AttachmentRepositoryDep):
+    return AttachmentService(attachment_repository=attachment_repo)
 
 def get_chat_service(chat_repository: ChatRepositoryDep):
     return ChatService(chat_repository)
 
-def get_message_service(
-        message_repository: MessageRepositoryDep
-    ):
+def get_message_service(message_repository: MessageRepositoryDep):
     return MessageService(message_repository)
 
 def get_reasoning_service(reasoning_repository: ReasoningRepositoryDep):

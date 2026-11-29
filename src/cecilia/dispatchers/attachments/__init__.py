@@ -1,1 +1,2 @@
 from .validation_policy_dispatcher import AttachmentValidationPolicyDispatcher
+from .dependencies import AttachmentValidationPolicyDispatcherDep

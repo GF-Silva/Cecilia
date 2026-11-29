@@ -1,10 +1,10 @@
 from dataclasses import dataclass
-from io import BufferedIOBase
+from typing import BinaryIO
 import pytest
 
 @dataclass
 class FileData:
-    stream: BufferedIOBase
+    stream: BinaryIO
     mime_type: str
     size: int
     filename: str

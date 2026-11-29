@@ -1,1 +1,2 @@
 from .file_metadata import FileMetadataExtractor, FileMetadata
+from .dependencies import FileMetadataExtractorDep
