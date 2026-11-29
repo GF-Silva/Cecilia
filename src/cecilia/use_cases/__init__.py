@@ -10,7 +10,8 @@ from .attachments import (
     AttachmentCreatePayload,
     File,
     AttachmentCreateResponse,
-    AttachmentCreateFailedFileResponse
+    AttachmentCreateFailedFileResponse,
+    AttachmentCreateUseCaseDep
 )
 
 __all__ = [
@@ -25,5 +26,6 @@ __all__ = [
     'AttachmentCreateUseCase',
     'File',
     'AttachmentCreateResponse',
-    'AttachmentCreateFailedFileResponse'
+    'AttachmentCreateFailedFileResponse',
+    'AttachmentCreateUseCaseDep'
 ]

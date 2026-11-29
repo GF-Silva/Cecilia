@@ -1,4 +1,4 @@
-from .dependencies import CreateAttachmentsUseCaseDep, AttachmentDeleteUseCaseDep
+from .dependencies import CreateAttachmentsUseCaseDep, AttachmentDeleteUseCaseDep, AttachmentCreateUseCaseDep
 from .delete import AttachmentDeleteUseCase
 from .create_old import CreateAttachmentsUseCase
 from .show import AttachmentShowUseCase
@@ -17,5 +17,6 @@ __all__ = [
     'AttachmentCreatePayload',
     'File',
     'AttachmentCreateResponse',
-    'AttachmentCreateFailedFileResponse'
+    'AttachmentCreateFailedFileResponse',
+    'AttachmentCreateUseCaseDep'
 ]

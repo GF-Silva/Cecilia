@@ -4,5 +4,5 @@ from .attachments import (
     AttachmentCreateFacade, 
     AttachmentModifyFacadeDep,
     AttachmentShowFacadeDep,
-    AttachmentAccessPolicyDep
+    AttachmentCreateFacadeDep
 )
