@@ -1,4 +1,4 @@
-from cecilia.services import ChatServiceDep, MessageServiceDep
+from cecilia.services import ChatServiceDep
 from pydantic import AfterValidator
 import re
 from typing import Annotated
@@ -9,13 +9,6 @@ def validate_chat_id(
     chat_service: ChatServiceDep
 ):
     chat = chat_service.show(chat_id)
-
-def get_message(
-    message_id: int,
-    chat_id: UUID,
-    message_service: MessageServiceDep
-):
-    return message_service.show(message_id, chat_id)
 
 def validate_ai_model_name(name: str) -> AIModelName:
     regex = r'^[A-Za-z0-9~._:@+-]+/[A-Za-z0-9~._:@+-]+$'

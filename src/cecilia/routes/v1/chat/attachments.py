@@ -1,43 +1,59 @@
 from cecilia.models.attachment_model import AttachmentPublic
-from cecilia.use_cases import CreateAttachmentsUseCaseDep
-from cecilia.use_cases.attachments import DeleteAttachmentUseCaseDep
-from fastapi import APIRouter, UploadFile, File, Depends
+from cecilia.use_cases.attachments import (
+    AttachmentCreateUseCaseDep, 
+    AttachmentCreatePayload, 
+    AttachmentCreateResponse, 
+    File as AttachmentFile
+)
+from fastapi import APIRouter, UploadFile, File
 from cecilia.services import AttachmentServiceDep
+from typing import cast
 from cecilia.core.responses import BaseResponse
-from cecilia.models.tables import Message
-from .validations import get_message
+from typing import BinaryIO
+import uuid
 
 router = APIRouter(prefix="/attachments", tags=['Attachments'])
 
-@router.post("", response_model=list[AttachmentPublic])
+@router.post("", response_model=AttachmentCreateResponse)
 async def create_attachment(
+    user_id: int,
     message_id: int,
-    create_attachments_use_case: CreateAttachmentsUseCaseDep,
-    message: Message = Depends(get_message),
+    chat_id: uuid.UUID,
+    create_attachments_use_case: AttachmentCreateUseCaseDep,
     files: list[UploadFile] = File(...)
 ):
     return await create_attachments_use_case(
-        message_id=message_id, 
-        files=files,
-        message=message
+        payload=AttachmentCreatePayload(
+            user_id=user_id,
+            chat_id=chat_id,
+            message_id=message_id,
+            files=[
+                AttachmentFile(
+                    id=id,
+                    stream=cast(BinaryIO, file.file),
+                    filename=file.filename
+                ) for id, file in enumerate(files)
+            ]
+        )
     )
 
-@router.delete("/{attachment_id}", response_model=BaseResponse)
-async def delete_attachment(
-    attachment_id: int, 
-    message_id: int, 
-    delete_attachment_use_case: DeleteAttachmentUseCaseDep
-):
-    await delete_attachment_use_case(attachment_id=attachment_id, message_id=message_id)
+# TODO: Re-add delete use case
+# @router.delete("/{attachment_id}", response_model=BaseResponse)
+# async def delete_attachment(
+#     attachment_id: int, 
+#     message_id: int, 
+#     delete_attachment_use_case: AttachmentCreateUseCaseDep
+# ):
+#     await delete_attachment_use_case(attachment_id=attachment_id, message_id=message_id)
 
-    return BaseResponse(
-        title='Attachment deleted with success',
-        message=f'The attachment {attachment_id} from the message {message_id} was deleted with success',
-        values={
-            'attachment_id': attachment_id,
-            'message_id': message_id
-        }
-    )
+    # return BaseResponse(
+    #     title='Attachment deleted with success',
+    #     message=f'The attachment {attachment_id} from the message {message_id} was deleted with success',
+    #     values={
+    #         'attachment_id': attachment_id,
+    #         'message_id': message_id
+    #     }
+    # )
 
 @router.get("/{attachment_id}", response_model=AttachmentPublic)
 def get_attachment_data(
