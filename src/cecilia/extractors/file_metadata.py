@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from io import BufferedIOBase
+from typing import BinaryIO
 import magic
 
 @dataclass
@@ -10,7 +10,7 @@ class FileMetadata:
 class FileMetadataExtractor:
     _MAGIC_EXTRACTOR = magic.Magic(mime=True)
 
-    def __call__(self, file: BufferedIOBase) -> FileMetadata:
+    def __call__(self, file: BinaryIO) -> FileMetadata:
         mime_type = self._MAGIC_EXTRACTOR.from_buffer(file.read(248_000))
         file.seek(0, 2)
         size = file.tell()
