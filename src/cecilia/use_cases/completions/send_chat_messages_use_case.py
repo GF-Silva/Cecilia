@@ -34,6 +34,7 @@ class SendChatMessagesUseCase:
 
     async def __call__(
         self,
+        user_id: int,
         chat_id: UUID, 
         model: str,
         effort: Effort | None = None
@@ -44,7 +45,7 @@ class SendChatMessagesUseCase:
             raise openrouter_errors.MessagesEmptyError(db_messages)
 
         messages = [
-            await self.db_to_openrouter_message_builder(message)
+            await self.db_to_openrouter_message_builder(message, user_id)
             for message in db_messages
         ]
 

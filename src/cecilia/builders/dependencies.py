@@ -10,6 +10,7 @@ def get_db_to_openrouter_message_builder(
 ):
     yield DBToOpenrouterMessageBuilder(
         r2_integration=r2_integration, 
-        attachment_delete_use_case=attachment_delete_use_case)
+        delete_use_case=attachment_delete_use_case
+    )
 
 DBToOpenrouterMessageBuilderDep = Annotated[DBToOpenrouterMessageBuilder, Depends(get_db_to_openrouter_message_builder)]
