@@ -26,7 +26,7 @@ class AttachmentCreateUseCase:
         self.r2_integration=r2_integration
     
     async def __call__(self, payload: AttachmentCreatePayload) -> AttachmentCreateResponse:
-        self.create_facade(
+        facade_data = self.create_facade(
             user_id=payload.user_id,
             chat_id=payload.chat_id,
             message_id=payload.message_id
@@ -42,7 +42,7 @@ class AttachmentCreateUseCase:
             except: failed_files.append(AttachmentCreateFailedFileResponse.model_validate(file.model_dump()))
 
         db_attachments = self.service.create_list(
-            message_id=payload.message_id,
+            is_user=facade_data.message.is_user,
             attachments=attachments_create
         )
 
