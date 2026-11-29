@@ -105,7 +105,7 @@ def attachment_create_use_case(mocker, chat, message, attachment, file):
 
         mock_create_facade = mocker.MagicMock()
         mock_file_metada_extractor = mocker.MagicMock()
-        mock_validation_policy_dispatcher = mocker.MagicMock()
+        mock_validation_policy_dispatcher = mocker.AsyncMock()
         mock_service = mocker.MagicMock()
         mock_r2_integration = mocker.AsyncMock()
 
