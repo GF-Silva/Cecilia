@@ -1,7 +1,7 @@
 from cecilia.integrations import R2IntegrationDep
 from cecilia.services import AttachmentServiceDep
 from cecilia.extractors import FileMetadataExtractorDep
-from cecilia.facades import AttachmentCreateFacadeDep, AttachmentShowFacadeDep
+from cecilia.facades import AttachmentCreateFacadeDep, AttachmentShowFacadeDep, AttachmentModifyFacadeDep
 from cecilia.dispatchers import AttachmentValidationPolicyDispatcherDep
 from .create import AttachmentCreateUseCase
 from .delete import AttachmentDeleteUseCase
@@ -9,11 +9,16 @@ from .show import AttachmentShowUseCase
 from typing import Annotated
 from fastapi import Depends
 
-def get_attachment_delete_use_case(
+def get_delete(
     r2_integration: R2IntegrationDep,
-    attachment_service: AttachmentServiceDep
+    attachment_service: AttachmentServiceDep,
+    attachment_modify_facade: AttachmentModifyFacadeDep
 ):
-    return # TODO: Re-add it AttachmentDeleteUseCase(r2_integration=r2_integration, attachments_service=attachment_service)
+    return AttachmentDeleteUseCase(
+        r2_integration=r2_integration,
+        attachments_service=attachment_service,
+        attachment_modify_facade=attachment_modify_facade
+    )
 
 def get_create(
     create_facade: AttachmentCreateFacadeDep, 
@@ -35,6 +40,6 @@ def get_show(
 ):
     return AttachmentShowUseCase(attachment_show_facade=show_facade)
 
-AttachmentDeleteUseCaseDep = Annotated[AttachmentDeleteUseCase, Depends(get_attachment_delete_use_case)]
+AttachmentDeleteUseCaseDep = Annotated[AttachmentDeleteUseCase, Depends(get_delete)]
 AttachmentCreateUseCaseDep = Annotated[AttachmentCreateUseCase, Depends(get_create)]
 AttachmentShowUseCaseDep = Annotated[AttachmentShowUseCase, Depends(get_show)]

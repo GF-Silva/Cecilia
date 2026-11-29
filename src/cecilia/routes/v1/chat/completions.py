@@ -12,6 +12,7 @@ router = APIRouter(prefix="/completions", tags=['Completions'])
 
 @router.post("", response_class=EventSourceResponse)
 async def create_completion(
+    user_id: int,
     chat_id: UUID,
     send_chat_messages_use_case: SendChatMessagesUseCaseDep,
     chat_payload: ChatPayload,
@@ -20,7 +21,8 @@ async def create_completion(
         response_stream = send_chat_messages_use_case(
             chat_id=chat_id,
             model=chat_payload.model,
-            effort=chat_payload.effort
+            effort=chat_payload.effort,
+            user_id=user_id
         )
 
         async for stream in response_stream:
