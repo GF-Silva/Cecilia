@@ -1,1 +1,8 @@
-from .attachments import AttachmentShowFacade, AttachmentModifyFacade, AttachmentCreateFacade
+from .attachments import (
+    AttachmentShowFacade, 
+    AttachmentModifyFacade, 
+    AttachmentCreateFacade, 
+    AttachmentModifyFacadeDep,
+    AttachmentShowFacadeDep,
+    AttachmentAccessPolicyDep
+)
