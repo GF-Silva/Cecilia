@@ -18,7 +18,7 @@
 - Enviar as mensagens para o `OpenRouterCompletionsIntegration` processar
 - Retornar a resposta em stream
 
-## AttachmentCreateUseCase (Fazendo)
+## AttachmentCreateUseCase (Feito)
 
 ### Regras ao criar um attachment
 
@@ -37,7 +37,7 @@
 - Retornar os dados dos arquivos que deram errado na validação
 - Salvar os arquivos válidos
 
-## AttachmentUpdateUseCase (Fazer por ultimo)
+## AttachmentUpdateUseCase (Fazendo)
 
 ### Regras ao atualizar um attachment
 
