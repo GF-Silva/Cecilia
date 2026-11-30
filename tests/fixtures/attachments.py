@@ -13,6 +13,8 @@ from cecilia.extractors import FileMetadata
 from cecilia.core.exceptions import SimulatedError
 from tests.fixtures.files import FileData
 
+# TODO: Separate the fixtures into different folders
+
 @pytest.fixture
 def attachment_create():
     def _factory(

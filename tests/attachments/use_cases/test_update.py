@@ -1,4 +1,6 @@
 from cecilia.models import AttachmentUpdate, AttachmentPublic
+from cecilia.core.exceptions import SimulatedError
+import pytest
 
 async def test_update_success(attachment_update_use_case):
     update_use_case = attachment_update_use_case()
@@ -28,3 +30,20 @@ async def test_update_success(attachment_update_use_case):
             public_filename=update_use_case.gen_new_file.public_filename
         )
     )
+
+async def test_update_stops_if_facade_error(attachment_update_use_case):
+    update_use_case = attachment_update_use_case()
+    update_use_case.modify_facade.side_effect = SimulatedError()
+
+    with pytest.raises(SimulatedError):
+        await update_use_case.update_use_case(payload=update_use_case.payload)
+
+    update_use_case.modify_facade.assert_called_once_with(
+        user_id=update_use_case.user_id,
+        chat_id=update_use_case.gen_chat.id,
+        message_id=update_use_case.gen_message.id,
+        attachment_id=update_use_case.gen_old_attachment.id
+    )
+    update_use_case.file_metadata_extractor.assert_not_called()
+    update_use_case.validation_policy_dispatcher.assert_not_called()
+    update_use_case.service.update.assert_not_called()
