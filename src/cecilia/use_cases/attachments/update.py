@@ -47,6 +47,10 @@ class AttachmentUpdateUseCase:
         )
 
         payload.file.seek(0)
-        await self.r2_integration.update_file(path=db_attachment_updated.path, data=payload.file.read())
+        await self.r2_integration.update_file(
+            old_path=db_attachment.path,
+            new_path=db_attachment_updated.path, 
+            data=payload.file.read()
+        )
 
         return AttachmentPublic.model_validate(db_attachment_updated.model_dump())
