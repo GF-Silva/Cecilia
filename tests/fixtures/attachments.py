@@ -170,13 +170,14 @@ class UpdateUseCaseFixture:
     gen_chat: Chat
     gen_old_attachment: Attachment
     gen_new_attachment: Attachment
-    gen_old_file: Any
-    gen_new_file: Any
+    gen_old_file: FileData
+    gen_new_file: FileData
     payload: AttachmentUpdatePayload
     validation_policy_dispatcher: Any
     file_metadata_extractor: Any
     modify_facade: Any
     service: Any
+    r2_integration: Any
     update_use_case: AttachmentUpdateUseCase
 
 @pytest.fixture
@@ -210,7 +211,7 @@ def attachment_update_use_case(mocker, chat, message, attachment, file):
             is_valid=True
         )
         assert gen_old_attachment.id
-        payload = payload or AttachmentUpdatePayload( # TODO: Testar usar or
+        payload = payload or AttachmentUpdatePayload(
             user_id=user_id,
             chat_id=gen_chat.id,
             message_id=gen_message.id,
@@ -235,12 +236,16 @@ def attachment_update_use_case(mocker, chat, message, attachment, file):
         mock_modify_facade.return_value = gen_old_attachment
         mock_service=mocker.MagicMock()
         mock_service.update.return_value = gen_new_attachment
-        
+        mock_r2_integration = mocker.AsyncMock()
+
+        gen_new_file.stream.seek(0)
+        gen_old_file.stream.seek(0)
         update_use_case = AttachmentUpdateUseCase(
             validation_policy_dispatcher=mock_validation_policy_dispatcher,
             file_metadata_extractor=mock_file_metadata_extractor,
             modify_facade=mock_modify_facade,
-            service=mock_service
+            service=mock_service,
+            r2_integration=mock_r2_integration
         )
 
         return UpdateUseCaseFixture(
@@ -256,7 +261,8 @@ def attachment_update_use_case(mocker, chat, message, attachment, file):
             validation_policy_dispatcher=mock_validation_policy_dispatcher,
             file_metadata_extractor=mock_file_metadata_extractor,
             service=mock_service,
-            update_use_case=update_use_case
+            update_use_case=update_use_case,
+            r2_integration=mock_r2_integration
         )
 
     return _factory

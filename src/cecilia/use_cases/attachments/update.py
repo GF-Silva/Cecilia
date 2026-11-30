@@ -3,6 +3,7 @@ from cecilia.extractors import FileMetadataExtractor
 from cecilia.facades import AttachmentModifyFacade
 from cecilia.services import AttachmentService
 from cecilia.models import AttachmentUpdate, AttachmentPublic
+from cecilia.integrations import R2
 from .payloads import AttachmentUpdatePayload
 
 class AttachmentUpdateUseCase:
@@ -11,12 +12,14 @@ class AttachmentUpdateUseCase:
         validation_policy_dispatcher: AttachmentValidationPolicyDispatcher,
         file_metadata_extractor: FileMetadataExtractor,
         modify_facade: AttachmentModifyFacade,
-        service: AttachmentService
+        service: AttachmentService,
+        r2_integration: R2
     ):
         self.service=service
         self.modify_facade=modify_facade
         self.file_metadata_extractor=file_metadata_extractor
         self.validation_policy_dispatcher=validation_policy_dispatcher
+        self.r2_integration=r2_integration
 
     async def __call__(self, payload: AttachmentUpdatePayload) -> AttachmentPublic:
         db_attachment = self.modify_facade(
@@ -42,5 +45,8 @@ class AttachmentUpdateUseCase:
                 public_filename=payload.filename if payload.filename else db_attachment.public_filename
             )
         )
+
+        payload.file.seek(0)
+        await self.r2_integration.update_file(path=db_attachment_updated.path, data=payload.file.read())
 
         return AttachmentPublic.model_validate(db_attachment_updated.model_dump())

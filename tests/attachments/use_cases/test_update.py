@@ -30,6 +30,12 @@ async def test_update_success(attachment_update_use_case):
             public_filename=update_use_case.gen_new_file.public_filename
         )
     )
+    update_use_case.gen_new_file.stream.seek(0)
+    update_use_case.gen_old_file.stream.seek(0)
+    update_use_case.r2_integration.update_file.assert_called_once_with(
+        path=update_use_case.gen_new_attachment.path,
+        data=update_use_case.gen_new_file.stream.read()
+    )
 
 async def test_update_stops_if_facade_error(attachment_update_use_case):
     update_use_case = attachment_update_use_case()

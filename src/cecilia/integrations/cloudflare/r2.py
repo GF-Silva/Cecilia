@@ -105,6 +105,9 @@ class R2:
             print("R2 Integration - error: ", type(err))
             raise InternalError()
 
+    async def update_file(self, path: str, data: bytes, bucker: str = settings.r2.bucket):
+        return
+
     async def generate_presigned_get_url(
         self,
         path: str,
