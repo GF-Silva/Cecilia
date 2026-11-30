@@ -11,13 +11,16 @@ from .attachments import (
     AttachmentCreateResponse,
     AttachmentCreateFailedFileResponse,
     AttachmentCreateUseCaseDep,
-    AttachmentShowUseCaseDep
+    AttachmentShowUseCaseDep,
+    AttachmentUpdateUseCase,
+    AttachmentUpdatePayload
 )
 
 __all__ = [
     'SendChatMessagesUseCase',
     'SendChatMessagesUseCaseDep',
     'AttachmentDeleteUseCase',
+    'AttachmentDeleteUseCaseDep',
     'AttachmentShowUseCase',
     'AttachmentShowPayload',
     'AttachmentCreatePayload',
@@ -26,5 +29,7 @@ __all__ = [
     'AttachmentCreateResponse',
     'AttachmentCreateFailedFileResponse',
     'AttachmentCreateUseCaseDep',
-    'AttachmentShowUseCaseDep'
+    'AttachmentShowUseCaseDep',
+    'AttachmentUpdateUseCase',
+    'AttachmentUpdatePayload'
 ]
