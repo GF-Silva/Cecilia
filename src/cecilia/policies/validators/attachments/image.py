@@ -13,3 +13,4 @@ class AttachmentImageValidationPolicy:
             raise FileTooBigError(size=size, max_size=self._MAX_SIZE, resource='attachments')
 
         self.image_validator(stream=file)
+        file.seek(0)
