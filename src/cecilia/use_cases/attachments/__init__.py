@@ -1,8 +1,14 @@
 from .dependencies import AttachmentDeleteUseCaseDep, AttachmentCreateUseCaseDep, AttachmentShowUseCaseDep
 from .delete import AttachmentDeleteUseCase
 from .show import AttachmentShowUseCase
-from .payloads import AttachmentShowPayload, AttachmentCreatePayload, File
+from .payloads import (
+    AttachmentShowPayload, 
+    AttachmentCreatePayload, 
+    File,
+    AttachmentUpdatePayload
+)
 from .create import AttachmentCreateUseCase
+from .update import AttachmentUpdateUseCase
 from .responses import AttachmentCreateResponse, AttachmentCreateFailedFileResponse
 
 __all__ = [
@@ -16,5 +22,7 @@ __all__ = [
     'AttachmentCreateResponse',
     'AttachmentCreateFailedFileResponse',
     'AttachmentCreateUseCaseDep',
-    'AttachmentShowUseCaseDep'
+    'AttachmentShowUseCaseDep',
+    'AttachmentUpdateUseCase',
+    'AttachmentUpdatePayload'
 ]

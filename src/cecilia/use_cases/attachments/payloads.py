@@ -30,3 +30,11 @@ class AttachmentCreatePayload(BaseModel):
     chat_id: uuid.UUID
     message_id: int
     files: list[File]
+
+class AttachmentUpdatePayload(BaseModel):
+    user_id: int
+    chat_id: uuid.UUID
+    message_id: int
+    attachment_id: int
+    file: FileStream
+    filename: str | None = None

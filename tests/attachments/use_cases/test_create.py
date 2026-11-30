@@ -2,8 +2,6 @@ from cecilia.use_cases import AttachmentCreatePayload, AttachmentCreateResponse
 from cecilia.core.exceptions import SimulatedError
 import pytest
 
-# TODO: Does not proccess if facade raises error;
-
 async def test_create_success(attachment_create_use_case):
     # Configs | Gens
     create_use_case_fixture = attachment_create_use_case()

@@ -22,7 +22,7 @@ class AttachmentService:
     def index(self, offset: int = 0, limit: int = 100) -> Sequence[Attachment]:
         return self.attachment_repository.index(offset, limit)
 
-    def create(self, attachment: AttachmentCreate, is_user: bool) -> Attachment:
+    def create(self, attachment: AttachmentCreate, is_user: bool) -> Attachment: # TODO: remove is_user field
         self.validate_message_role(is_user)
         return self.attachment_repository.create(attachment)
 
@@ -30,6 +30,7 @@ class AttachmentService:
         self.validate_message_role(is_user)
         return self.attachment_repository.create_list(attachments)
 
+    # TODO: Remove from here and let just the policies validate this
     def validate_message_role(self, is_user: bool):
         if not is_user:
             raise RuleError(
