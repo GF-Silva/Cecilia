@@ -47,3 +47,24 @@ async def test_update_stops_if_facade_error(attachment_update_use_case):
     update_use_case.file_metadata_extractor.assert_not_called()
     update_use_case.validation_policy_dispatcher.assert_not_called()
     update_use_case.service.update.assert_not_called()
+
+async def test_update_refuses_invalid_files(attachment_update_use_case):
+    update_use_case = attachment_update_use_case()
+    update_use_case.validation_policy_dispatcher.side_effect = SimulatedError()
+
+    with pytest.raises(SimulatedError):
+        await update_use_case.update_use_case(payload=update_use_case.payload)
+
+    update_use_case.modify_facade.assert_called_once_with(
+        user_id=update_use_case.user_id,
+        chat_id=update_use_case.gen_chat.id,
+        message_id=update_use_case.gen_message.id,
+        attachment_id=update_use_case.gen_old_attachment.id
+    )
+    update_use_case.file_metadata_extractor.assert_called_once_with(file=update_use_case.gen_new_file.stream)
+    update_use_case.validation_policy_dispatcher.assert_called_once_with(
+        mime_type=update_use_case.gen_new_file.mime_type, 
+        file=update_use_case.gen_new_file.stream,
+        size=update_use_case.gen_new_file.size
+    )
+    update_use_case.service.update.assert_not_called()
