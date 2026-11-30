@@ -6,7 +6,9 @@ from cecilia.use_cases import (
     File as AttachmentFile,
     AttachmentShowPayload,
     AttachmentShowUseCaseDep,
-    AttachmentDeleteUseCaseDep
+    AttachmentDeleteUseCaseDep,
+    AttachmentUpdatePayload,
+    AttachmentUpdateUseCaseDep
 )
 from fastapi import APIRouter, UploadFile, File
 from typing import cast
@@ -39,7 +41,26 @@ async def create_attachment(
         )
     )
 
-# TODO: Re-add delete use case
+@router.patch("/{attachment_id}", response_model=AttachmentPublic)
+async def update_attachment(
+    attachment_id: int,
+    user_id: int,
+    message_id: int,
+    chat_id: uuid.UUID,
+    update_use_case: AttachmentUpdateUseCaseDep,
+    file: UploadFile = File(...)
+):
+    return await update_use_case(
+        payload=AttachmentUpdatePayload(
+            attachment_id=attachment_id,
+            user_id=user_id,
+            chat_id=chat_id,
+            message_id=message_id,
+            file=file.file,
+            filename=file.filename
+        )
+    )
+
 @router.delete("/{attachment_id}", response_model=BaseResponse)
 async def delete_attachment(
     chat_id: uuid.UUID,
