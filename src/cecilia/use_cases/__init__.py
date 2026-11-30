@@ -13,7 +13,8 @@ from .attachments import (
     AttachmentCreateUseCaseDep,
     AttachmentShowUseCaseDep,
     AttachmentUpdateUseCase,
-    AttachmentUpdatePayload
+    AttachmentUpdatePayload,
+    AttachmentUpdateUseCaseDep
 )
 
 __all__ = [
@@ -31,5 +32,6 @@ __all__ = [
     'AttachmentCreateUseCaseDep',
     'AttachmentShowUseCaseDep',
     'AttachmentUpdateUseCase',
-    'AttachmentUpdatePayload'
+    'AttachmentUpdatePayload',
+    'AttachmentUpdateUseCaseDep'
 ]

@@ -37,7 +37,7 @@
 - Retornar os dados dos arquivos que deram errado na validação
 - Salvar os arquivos válidos
 
-## AttachmentUpdateUseCase (Fazendo)
+## AttachmentUpdateUseCase (Feito)
 
 ### Regras ao atualizar um attachment
 
@@ -50,10 +50,9 @@
 - Chamar o `AttachmentValidationPolicyDispatcher` para validar os arquivos
 - Chamar o `FileMetadataExtractor` para extrar o mime type
 - Chamar o `AttachmentModifyFacade` para verificar as permissões de edição
-- Chamar o `AttachmentService` para pegar os dados de um attachment
-- Retornar os dados dos arquivos que deram certo na validação
-- Retornar os dados dos arquivos que deram errado na validação
-- Salvar os arquivos válidos
+- Chamar o `AttachmentService` para atualizar os dados
+- Chamar o `R2Integration` para atualizar os dados
+- Retornar se deu certo ou errado
 
 ## AttachmentShowUseCase (Feito)
 

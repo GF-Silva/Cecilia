@@ -6,6 +6,7 @@ from cecilia.dispatchers import AttachmentValidationPolicyDispatcherDep
 from .create import AttachmentCreateUseCase
 from .delete import AttachmentDeleteUseCase
 from .show import AttachmentShowUseCase
+from .update import AttachmentUpdateUseCase
 from typing import Annotated
 from fastapi import Depends
 
@@ -40,6 +41,22 @@ def get_show(
 ):
     return AttachmentShowUseCase(attachment_show_facade=show_facade)
 
+def get_update(
+    validation_policy_dispatcher: AttachmentValidationPolicyDispatcherDep, 
+    file_metadata_extractor: FileMetadataExtractorDep, 
+    modify_facade: AttachmentModifyFacadeDep, 
+    service: AttachmentServiceDep, 
+    r2_integration: R2IntegrationDep
+):
+    return AttachmentUpdateUseCase(
+        validation_policy_dispatcher=validation_policy_dispatcher,
+        file_metadata_extractor=file_metadata_extractor,
+        modify_facade=modify_facade,
+        service=service,
+        r2_integration=r2_integration
+    )
+
 AttachmentDeleteUseCaseDep = Annotated[AttachmentDeleteUseCase, Depends(get_delete)]
 AttachmentCreateUseCaseDep = Annotated[AttachmentCreateUseCase, Depends(get_create)]
 AttachmentShowUseCaseDep = Annotated[AttachmentShowUseCase, Depends(get_show)]
+AttachmentUpdateUseCaseDep = Annotated[AttachmentUpdateUseCase, Depends(get_update)]

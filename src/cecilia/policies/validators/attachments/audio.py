@@ -13,3 +13,4 @@ class AttachmentAudioValidationPolicy:
             raise FileTooBigError(size=size, max_size=self._MAX_SIZE, resource='audios')
 
         await self.audio_validator(stream=file)
+        file.seek(0)

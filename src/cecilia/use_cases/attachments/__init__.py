@@ -1,4 +1,9 @@
-from .dependencies import AttachmentDeleteUseCaseDep, AttachmentCreateUseCaseDep, AttachmentShowUseCaseDep
+from .dependencies import (
+    AttachmentDeleteUseCaseDep, 
+    AttachmentCreateUseCaseDep, 
+    AttachmentShowUseCaseDep,
+    AttachmentUpdateUseCaseDep
+)
 from .delete import AttachmentDeleteUseCase
 from .show import AttachmentShowUseCase
 from .payloads import (
@@ -24,5 +29,6 @@ __all__ = [
     'AttachmentCreateUseCaseDep',
     'AttachmentShowUseCaseDep',
     'AttachmentUpdateUseCase',
-    'AttachmentUpdatePayload'
+    'AttachmentUpdatePayload',
+    'AttachmentUpdateUseCaseDep'
 ]
