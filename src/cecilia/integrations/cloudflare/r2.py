@@ -106,8 +106,17 @@ class R2:
             raise InternalError()
 
     # TODO: Add actual update function data
-    async def update_file(self, path: str, data: bytes, bucker: str = settings.r2.bucket):
-        return
+    async def update_file(self, path: str, data: bytes, bucket: str = settings.r2.bucket):
+        try:
+            await self.client.put_object(
+                Bucket=bucket,
+                Key=path,
+                Body=data
+            )
+        
+        except Exception as err:
+            print("R2 Integration - error: ", type(err))
+            raise InternalError()
 
     async def generate_presigned_get_url(
         self,
