@@ -36,9 +36,10 @@ class AttachmentUpdateUseCase:
             size=file_metadata.size
         )
 
+        old_path = db_attachment.path
         db_attachment_updated = self.service.update(
             id=payload.attachment_id, 
-            message_id=payload.attachment_id,
+            message_id=payload.message_id,
             attachment_update=AttachmentUpdate(
                 mime_type=file_metadata.mime_type,
                 size=file_metadata.size,
@@ -48,7 +49,7 @@ class AttachmentUpdateUseCase:
 
         payload.file.seek(0)
         await self.r2_integration.update_file(
-            old_path=db_attachment.path,
+            old_path=old_path,
             new_path=db_attachment_updated.path, 
             data=payload.file.read()
         )

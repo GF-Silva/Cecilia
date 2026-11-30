@@ -105,7 +105,6 @@ class R2:
             print("R2 Integration - error: ", type(err))
             raise InternalError()
 
-    # TODO: Add actual update function data
     async def update_file(self, old_path: str, new_path: str, data: bytes, bucket: str = settings.r2.bucket):
         if old_path != new_path:
             await self.delete_file(path=old_path, bucket=bucket)

@@ -46,7 +46,7 @@ class AttachmentService:
         return True
 
     def update(self, id: int, message_id: int, attachment_update: AttachmentUpdate):
-        attachment = self.show(id, message_id)
+        attachment = self.show(id=id, message_id=message_id)
         return self.attachment_repository.update(db_attachment=attachment, attachment_update=attachment_update)
 
     def invalidate(self, id: int, message_id: int):

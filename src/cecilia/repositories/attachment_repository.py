@@ -34,7 +34,7 @@ class AttachmentRepository:
         return self.session.exec(
             select(Attachment)
             .where(Attachment.id == id, Attachment.message_id == message_id)
-        ).one_or_none()
+        ).first()
 
     def update(self, attachment_update: AttachmentUpdate, db_attachment: Attachment) -> Attachment:
         attachment_data = attachment_update.model_dump(exclude_unset=True)
