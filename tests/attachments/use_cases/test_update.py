@@ -53,6 +53,7 @@ async def test_update_stops_if_facade_error(attachment_update_use_case):
     update_use_case.file_metadata_extractor.assert_not_called()
     update_use_case.validation_policy_dispatcher.assert_not_called()
     update_use_case.service.update.assert_not_called()
+    update_use_case.r2_integration.update_file.assert_not_called()
 
 async def test_update_refuses_invalid_files(attachment_update_use_case):
     update_use_case = attachment_update_use_case()
@@ -74,3 +75,4 @@ async def test_update_refuses_invalid_files(attachment_update_use_case):
         size=update_use_case.gen_new_file.size
     )
     update_use_case.service.update.assert_not_called()
+    update_use_case.r2_integration.update_file.assert_not_called()
