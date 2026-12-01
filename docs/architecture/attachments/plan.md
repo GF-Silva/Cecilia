@@ -313,7 +313,7 @@ Não terá upload de outros tipos de arquivo, nem retorno de mensagens de audio 
 - [Dispatchers](dispatchers.md)     -- Feito
 - [Extractors](extractors.md)       -- Feito
 - [Validators](validators.md)       -- Feito
-- [UseCases](use_cases.md)          -- Fazendo
+- [UseCases](use_cases.md)          -- Fazendo : Deixei uma para dps dos builders
 - [Facades](facades.md)
 - [Builders](builders.md)
 - [Integrations](integrations.md)
