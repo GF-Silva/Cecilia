@@ -1,9 +1,9 @@
 from sqlmodel import SQLModel, Field
-from datetime import UTC, datetime
+from datetime import datetime
 from uuid import UUID
 
 class ChatBase(SQLModel):
-    user_id: int | None = Field(default=None)
+    user_id: int
 
 class ChatPublic(ChatBase):
     id: UUID

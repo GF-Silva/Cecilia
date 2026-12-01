@@ -26,8 +26,18 @@ class AttachmentShowFacade:
         message_id: int,
         attachment_id: int
     ):
-        # This is just a placeholder class, so the tests works while it is not finished
-        return self.attachment_service.show(
-            id=attachment_id,
-            message_id=message_id
+        db_chat = self.chat_service.show(id=chat_id) # TODO: Pass the user id
+        self.chat_access_policy.can_access(requester_user_id=user_id, chat_user_id=db_chat.user_id)
+
+        db_message = self.message_service.show(id=message_id, chat_id=db_chat.id)
+        self.message_access_policy.can_access( # TODO: requester -> requested variable names
+            requester_user_id=user_id,
+            requester_chat_id=chat_id,
+            message_user_id=db_chat.user_id,
+            message_chat_id=db_message.chat_id
         )
+
+        db_attachment = self.attachment_service.show(id=attachment_id, message_id=message_id)
+        self.attachment_access_policy.can_access(requester_user_id=user_id, attachment_user_id=db_chat.user_id)
+
+        return db_attachment
