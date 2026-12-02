@@ -1,7 +1,7 @@
 from cecilia.core.exceptions import NotFoundError
 import pytest
 
-def test_returns_chat_not_found(attachment_show_facade):
+def test_raises_chat_not_found(attachment_show_facade):
     show_facade = attachment_show_facade()
     show_facade.chat_service.show.side_effect = NotFoundError(resource='chats', item=show_facade.gen_chat.id)
 
@@ -21,7 +21,7 @@ def test_returns_chat_not_found(attachment_show_facade):
     show_facade.attachment_service.show.assert_not_called()
     show_facade.attachment_access_policy.can_access.assert_not_called()
 
-def test_returns_message_not_found(attachment_show_facade):
+def test_raises_message_not_found(attachment_show_facade):
     show_facade = attachment_show_facade()
     show_facade.chat_service.show.return_value = show_facade.gen_chat
     show_facade.message_service.show.side_effect = NotFoundError(resource='messages', item=show_facade.gen_message.id)
@@ -45,7 +45,7 @@ def test_returns_message_not_found(attachment_show_facade):
     show_facade.attachment_service.show.assert_not_called()
     show_facade.attachment_access_policy.can_access.assert_not_called()
 
-def test_returns_attachment_not_found(attachment_show_facade):
+def test_raises_attachment_not_found(attachment_show_facade):
     show_facade = attachment_show_facade()
     show_facade.chat_service.show.return_value = show_facade.gen_chat
     show_facade.message_service.show.return_value = show_facade.gen_message
