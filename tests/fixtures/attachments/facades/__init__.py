@@ -1,0 +1,1 @@
+from .show import attachment_show_facade
