@@ -17,6 +17,7 @@ class AttachmentModifyFacadeFixture:
     gen_chat: Chat
     gen_message: Message
     gen_attachment: Attachment
+    user_id: int
 
 @pytest.fixture
 def attachment_modify_facade(mocker, chat, message, attachment):
@@ -63,7 +64,8 @@ def attachment_modify_facade(mocker, chat, message, attachment):
             modify_facade=modify_facade,
             gen_chat=gen_chat,
             gen_message=gen_message,
-            gen_attachment=gen_attachment
+            gen_attachment=gen_attachment,
+            user_id=user_id
         )
 
     return _factory
