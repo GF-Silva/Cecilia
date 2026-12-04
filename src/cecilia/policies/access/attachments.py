@@ -68,4 +68,12 @@ class AttachmentsAccessPolicy:
                 error_code=AccessError.ONLY_USERS_CAN_MODIFY
             )
 
+        if requester_is_user != message_is_user:
+            raise CannotAccessError(
+                resource='Attachments', 
+                reason='only users can modify attachments',
+                reason_code='THE_MESSAGES_ROLES_MUST_MATCH',
+                error_code=AccessError.ROLES_MUST_BE_THE_SAME
+            )
+
         return True
