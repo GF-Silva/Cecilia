@@ -51,5 +51,13 @@ class AttachmentsAccessPolicy:
         requester_is_user: bool,
         message_user_id: int,
         message_is_user: bool,
-    ):    
+    ):
+        if requester_user_id != message_user_id:
+            raise CannotAccessError(
+                resource='Attachments', 
+                reason='this is not yours', 
+                reason_code='THIS_MESSAGE_IS_NOT_YOURS',
+                error_code=AccessError.THIS_IS_NOT_YOURS
+            )
+
         return True

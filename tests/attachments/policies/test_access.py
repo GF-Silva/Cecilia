@@ -82,3 +82,14 @@ def test_create_success():
         message_user_id=1,
         message_is_user=True,
     )
+
+def test_create_rejects_not_owner():
+    access_policy = AttachmentsAccessPolicy()
+    
+    with pytest.raises(errors.CannotAccessError):
+        access_policy.can_create(
+            requester_is_user=True,
+            requester_user_id=1,
+            message_user_id=2,
+            message_is_user=True,
+        )
