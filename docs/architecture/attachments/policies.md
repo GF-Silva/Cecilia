@@ -1,6 +1,6 @@
 # Policies
 
-## AttachmentAccessPolicy
+## AttachmentAccessPolicy (Feito)
 
 ### Regras no acesso
 
@@ -15,6 +15,12 @@
 - Para criar ou atualizar, validar se o role é de um usuário
 - Para criar ou atualizar, verificar se o role da mensagem alvo é o mesmo role de quem pede a ação
 - Verificar se quem pede é o dono do attachment
+
+### Regras na criacao
+
+- Apenas users criam attachments
+- Users criam attachments apenas em mensagens do mesmo user
+- O role da mensagem alvo deve ser o mesmo role de quem chamou
 
 ## MessageAccessPolicy
 
