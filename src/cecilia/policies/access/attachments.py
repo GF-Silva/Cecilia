@@ -44,3 +44,12 @@ class AttachmentsAccessPolicy:
             )
         
         return True
+
+    def can_create(
+        self, 
+        requester_user_id: int, 
+        requester_is_user: bool,
+        message_user_id: int,
+        message_is_user: bool,
+    ):    
+        return True

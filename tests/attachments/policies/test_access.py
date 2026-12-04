@@ -69,3 +69,16 @@ def test_modify_rejects_not_different_roles():
     assert exception.value.error_code == 'ROLES_MUST_BE_THE_SAME'
     assert exception.value.reason_code == 'THE_MESSAGES_ROLES_MUST_MATCH'
     assert exception.value.status_code == 403
+
+# - Apenas users criam attachments
+# - Users criam attachments apenas em mensagens do mesmo user
+# - O role da mensagem alvo deve ser o mesmo role de quem chamou
+
+def test_create_success():
+    access_policy = AttachmentsAccessPolicy()
+    access_policy.can_create(
+        requester_is_user=True,
+        requester_user_id=1,
+        message_user_id=1,
+        message_is_user=True,
+    )
