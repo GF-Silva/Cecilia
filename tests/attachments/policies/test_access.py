@@ -70,10 +70,6 @@ def test_modify_rejects_different_roles():
     assert exception.value.reason_code == 'THE_MESSAGES_ROLES_MUST_MATCH'
     assert exception.value.status_code == 403
 
-# - Apenas users criam attachments
-# - Users criam attachments apenas em mensagens do mesmo user
-# - O role da mensagem alvo deve ser o mesmo role de quem chamou
-
 def test_create_success():
     access_policy = AttachmentsAccessPolicy()
     access_policy.can_create(
