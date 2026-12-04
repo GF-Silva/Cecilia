@@ -60,4 +60,12 @@ class AttachmentsAccessPolicy:
                 error_code=AccessError.THIS_IS_NOT_YOURS
             )
 
+        if not requester_is_user:
+            raise CannotAccessError(
+                resource='Attachments', 
+                reason='only users can modify attachments',
+                reason_code='ONLY_USERS_CAN_MODIFY_ATTACHMENTS',
+                error_code=AccessError.ONLY_USERS_CAN_MODIFY
+            )
+
         return True

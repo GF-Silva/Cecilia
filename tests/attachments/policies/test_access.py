@@ -85,11 +85,26 @@ def test_create_success():
 
 def test_create_rejects_not_owner():
     access_policy = AttachmentsAccessPolicy()
-    
-    with pytest.raises(errors.CannotAccessError):
+
+    with pytest.raises(errors.CannotAccessError) as exception:
         access_policy.can_create(
             requester_is_user=True,
             requester_user_id=1,
             message_user_id=2,
             message_is_user=True,
         )
+
+    assert exception.value.error_code == 'CANNOT_ACCESS_OTHERS_ITEMS'
+
+def test_create_rejects_not_users():
+    access_policy = AttachmentsAccessPolicy()
+    
+    with pytest.raises(errors.CannotAccessError) as exception:
+        access_policy.can_create(
+            requester_is_user=False,
+            requester_user_id=1,
+            message_user_id=1,
+            message_is_user=True,
+        )
+
+    assert exception.value.error_code == 'ONLY_USERS_CAN_MODIFY'
