@@ -4,7 +4,6 @@ import uuid
 from dataclasses import dataclass
 from typing import Any
 
-from cecilia.services import AttachmentService
 from cecilia.models import Attachment, Message, Chat, AttachmentCreate
 from cecilia.use_cases import AttachmentCreateUseCase, File, AttachmentUpdatePayload, AttachmentUpdateUseCase
 from cecilia.extractors import FileMetadata
@@ -12,27 +11,6 @@ from cecilia.core.exceptions import SimulatedError
 from tests.fixtures.files import FileData
 
 # TODO: Separate the fixtures into different folders
-
-@pytest.fixture
-def attachment_create():
-    def _factory(
-        mime_type: str = 'audio/mpeg',
-        message_id: int = 1,
-        size: int | None = None,
-        filename: uuid.UUID | None = None,
-        public_filename: str | None = None,
-        is_valid: bool | None = None
-    ):
-        return AttachmentCreate(
-            mime_type=mime_type, 
-            message_id=message_id, 
-            size=size, 
-            filename=filename if filename is not None else uuid.uuid7(),
-            public_filename=public_filename,
-            is_valid=is_valid
-        )
-    
-    return _factory
 
 @pytest.fixture
 def attachment(attachment_create):
