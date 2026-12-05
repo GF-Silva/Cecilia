@@ -22,6 +22,7 @@ from cecilia.integrations.openrouter.types.messages import (
 from cecilia.integrations import R2
 from cecilia.use_cases.attachments import AttachmentDeleteUseCase, AttachmentShowPayload
 
+# TODO: Stop using it and the new builders instead. 
 class DBToOpenrouterMessageBuilder:
     def __init__(
         self,
