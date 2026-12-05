@@ -3,6 +3,7 @@ from typing import Literal, Annotated
 from enum import StrEnum
 from pydantic import BaseModel, Field
 
+# TODO: Add the prefix OpenRouter into each item here
 @dataclass
 class Audio:
     format: str
@@ -50,6 +51,7 @@ class SummaryReasoning(BaseReasoningDetails):
 class EncryptedReasoning(BaseReasoningDetails):
     type: Literal['reasoning.encrypted'] = 'reasoning.encrypted'
     data: str
+
 
 class TextReasoning(BaseReasoningDetails):
     type: Literal['reasoning.text'] = 'reasoning.text'
