@@ -3,7 +3,6 @@ from cecilia.services import AttachmentService
 import pytest
 from cecilia.models.tables import Attachment
 
-# TODO: Otimizar a criacao do service
 def test_create_success(mocker, attachment_create, attachment, message):
     # Generations
     gen_attachment = attachment(id=1, message_id=1)

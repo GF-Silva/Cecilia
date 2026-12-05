@@ -30,7 +30,7 @@ class AttachmentShowFacade:
         self.chat_access_policy.can_access(requester_user_id=user_id, chat_user_id=db_chat.user_id)
 
         db_message = self.message_service.show(id=message_id, chat_id=db_chat.id)
-        self.message_access_policy.can_access( # TODO: requester -> requested variable names
+        self.message_access_policy.can_access(
             requester_user_id=user_id,
             requester_chat_id=chat_id,
             message_user_id=db_chat.user_id,

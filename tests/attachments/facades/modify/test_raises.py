@@ -65,7 +65,7 @@ def test_raises_attachment_not_found(attachment_modify_facade):
     )
 
     modify_facade.message_service.show.assert_called_once_with(id=modify_facade.gen_message.id, chat_id=modify_facade.gen_chat.id)
-    modify_facade.message_access_policy.can_modify.assert_called_once_with( # TODO: requester -> requested
+    modify_facade.message_access_policy.can_modify.assert_called_once_with(
         requester_user_id=modify_facade.user_id,
         requester_chat_id=modify_facade.gen_chat.id,
         requester_is_user=True,
