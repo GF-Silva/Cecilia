@@ -314,8 +314,8 @@ Não terá upload de outros tipos de arquivo, nem retorno de mensagens de audio 
 - [Extractors](extractors.md)       -- Feito
 - [Validators](validators.md)       -- Feito
 - [UseCases](use_cases.md)          -- Fazendo : Deixei uma para dps dos builders
-- [Facades](facades.md)
-- [Builders](builders.md)
+- [Facades](facades.md)             -- Feito
+- [Builders](builders.md)           -- Fazendo
 - [Integrations](integrations.md)
 - [Services](services.md)
 - [Repositories](repositories.md)

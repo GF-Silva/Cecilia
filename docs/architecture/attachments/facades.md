@@ -9,7 +9,7 @@
 - Chamar o `AttachmentService` para pegar os dados de um attachment
 - Chamar o `AttachmentAccessPolicy` para verificar se o user pode acessar o attachment
 
-## AttachmentCreateFacade (Fazendo)
+## AttachmentCreateFacade (Feito)
 
 - Chamar o `ChatService` para pegar os dados de um chat
 - Chamar o `ChatAccessPolicy` para verificar se o user pode acessar o chat
