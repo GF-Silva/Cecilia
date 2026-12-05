@@ -43,16 +43,14 @@ def get_show_facade(
 def get_create_facade(
     attachment_access_policy: AttachmentAccessPolicyDep, 
     message_access_policy: MessageAccessPolicyDep, 
-    chat_access_policy: ChatAccessPolicyDep, 
-    attachment_service: AttachmentServiceDep, 
-    chat_service: ChatServiceDep, 
+    chat_access_policy: ChatAccessPolicyDep,
+    chat_service: ChatServiceDep,
     message_service: MessageServiceDep
 ):
     return AttachmentCreateFacade(
         attachment_access_policy=attachment_access_policy,
         message_access_policy=message_access_policy,
         chat_access_policy=chat_access_policy,
-        attachment_service=attachment_service,
         chat_service=chat_service,
         message_service=message_service
     )

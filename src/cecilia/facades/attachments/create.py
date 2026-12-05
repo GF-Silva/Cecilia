@@ -15,7 +15,6 @@ class AttachmentCreateFacade:
         attachment_access_policy: AttachmentsAccessPolicy,
         message_access_policy: MessageAccessPolicy,
         chat_access_policy: ChatAccessPolicy,
-        attachment_service: AttachmentService, # TODO: Remove this unecessary shit
         chat_service: ChatService,
         message_service: MessageService
     ):
@@ -24,7 +23,6 @@ class AttachmentCreateFacade:
         self.attachment_access_policy = attachment_access_policy
         self.chat_service = chat_service
         self.message_service = message_service
-        self.attachment_service = attachment_service # TODO: Remove this unecessary shit
 
     def __call__(
         self,
