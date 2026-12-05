@@ -15,6 +15,7 @@ class AttachmentShowUseCaseFixture:
     show_use_case: AttachmentShowUseCase
     payload: AttachmentShowPayload
 
+@pytest.fixture
 def attachment_show_use_case(attachment, chat, message, mocker):
     def _factory(
         gen_chat: Chat | None = None,
