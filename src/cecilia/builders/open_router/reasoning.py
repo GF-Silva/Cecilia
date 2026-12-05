@@ -1,5 +1,5 @@
 from .types import OpenRouterReasoningType
-from cecilia.integrations.openrouter import TextReasoning
+from cecilia.integrations.openrouter import TextReasoning, SummaryReasoning
 
 class OpenRouterReasoningBuilder:
     def __call__(
@@ -23,4 +23,10 @@ class OpenRouterReasoningBuilder:
                 **reasoning_data,
                 "text": text,
                 "signature": signature
+            })
+
+        elif type == OpenRouterReasoningType.SUMMARY:
+            return SummaryReasoning.model_validate({
+                **reasoning_data,
+                "summary": text or ''
             })
