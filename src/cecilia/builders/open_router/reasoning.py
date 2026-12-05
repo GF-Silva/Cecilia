@@ -1,4 +1,5 @@
 from .types import OpenRouterReasoningType
+from .errors import OpenRouterReasoningTypeError
 from cecilia.integrations.openrouter import TextReasoning, SummaryReasoning, EncryptedReasoning
 
 class OpenRouterReasoningBuilder:
@@ -36,3 +37,5 @@ class OpenRouterReasoningBuilder:
                 **reasoning_data,
                 "data": encrypted_data
             })
+
+        raise OpenRouterReasoningTypeError()
