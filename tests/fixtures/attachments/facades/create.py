@@ -14,7 +14,6 @@ class AttachmentCreateFacadeFixture:
     chat_access_policy: Any
     message_service: Any
     message_access_policy: Any
-    attachment_service: Any
     attachment_access_policy: Any
 
 @pytest.fixture
@@ -30,12 +29,10 @@ def attachment_create_facade(mocker, chat, message):
         mock_chat_access_policy = mocker.MagicMock()
         mock_message_service = mocker.MagicMock()
         mock_message_access_policy = mocker.MagicMock()
-        mock_attachment_service = mocker.MagicMock()
         mock_attachment_access_policy = mocker.MagicMock()
 
         create_facade = AttachmentCreateFacade(
             attachment_access_policy=mock_attachment_access_policy,
-            attachment_service=mock_attachment_service,
             chat_access_policy=mock_chat_access_policy,
             chat_service=mock_chat_service,
             message_access_policy=mock_message_access_policy,
@@ -47,7 +44,6 @@ def attachment_create_facade(mocker, chat, message):
             chat_access_policy=mock_chat_access_policy,
             message_service=mock_message_service,
             message_access_policy=mock_message_access_policy,
-            attachment_service=mock_attachment_service,
             attachment_access_policy=mock_attachment_access_policy,
             user_id=user_id,
             gen_chat=gen_chat,
