@@ -1,5 +1,5 @@
 from .db_to_openrouter_message_builder import DBToOpenrouterMessageBuilder
-from .open_router import OpenRouterReasoningBuilder, OpenRouterReasoningType, OpenRouterReasoningTypeError
+from .open_router import OpenRouterReasoningBuilder, OpenRouterReasoningType, OpenRouterReasoningTypeError, OpenRouterAttachmentBuilder
 from .dependencies import DBToOpenrouterMessageBuilderDep
 
 __all__ = [
@@ -7,5 +7,6 @@ __all__ = [
     'DBToOpenrouterMessageBuilderDep',
     'OpenRouterReasoningBuilder',
     'OpenRouterReasoningType',
-    'OpenRouterReasoningTypeError'
+    'OpenRouterReasoningTypeError',
+    'OpenRouterAttachmentBuilder'
 ]

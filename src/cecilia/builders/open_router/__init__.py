@@ -1,3 +1,4 @@
 from .reasoning import OpenRouterReasoningBuilder
+from .attachment import OpenRouterAttachmentBuilder
 from .types import OpenRouterReasoningType
 from .errors import OpenRouterReasoningTypeError
