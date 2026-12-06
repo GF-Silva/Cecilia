@@ -1,4 +1,5 @@
 from cecilia.integrations import R2, AudioContent, Audio, ImageContent, ImageUrl
+from .errors import UnsupportedFileTypeError
 import fastpybase64 as base64
 import mimetypes
 
@@ -25,3 +26,5 @@ class OpenRouterAttachmentBuilder:
         elif mime_type.startswith('image/'):
             presigned_url = await self.r2_integration.generate_presigned_get_url(path=file_path)
             return ImageContent(image_url=ImageUrl(url=presigned_url))
+
+        raise UnsupportedFileTypeError(file_type=mime_type)
