@@ -1,4 +1,4 @@
-from cecilia.integrations import R2, AudioContent, Audio
+from cecilia.integrations import R2, AudioContent, Audio, ImageContent, ImageUrl
 import fastpybase64 as base64
 import mimetypes
 
@@ -21,3 +21,7 @@ class OpenRouterAttachmentBuilder:
                     data=base64.b64encode(file_data).decode('utf-8')
                 )
             )
+
+        elif mime_type.startswith('image/'):
+            presigned_url = await self.r2_integration.generate_presigned_get_url(path=file_path)
+            return ImageContent(image_url=ImageUrl(url=presigned_url))
