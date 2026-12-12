@@ -281,7 +281,7 @@ async function createAttachments(chatId, messageId, attachments) {
         formData.append('files', attachment);
     });
 
-    const response = await fetch(`/v1/chats/${chatId}/messages/${messageId}/attachments`, {
+    const response = await fetch(`/v1/chats/${chatId}/messages/${messageId}/attachments?user_id=${user['id']}`, {
         method: 'POST',
         body: formData
     });
@@ -332,7 +332,7 @@ async function createCompletion(chatId) {
     const [assistantMessage, assistantContent] = createMessageEl('assistant');
     let [reasoningEl, summaryEl, contentEl] = [];
 
-    await fetchEventSource(`/v1/chats/${chatId}/completions`, {
+    await fetchEventSource(`/v1/chats/${chatId}/completions?user_id=${user['id']}`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -348,7 +348,7 @@ async function createCompletion(chatId) {
         },
 
         onerror(err) {
-            throw err;
+            alert('an unexpected error happened, please try again later or contact a developer')
         }
     });
 }

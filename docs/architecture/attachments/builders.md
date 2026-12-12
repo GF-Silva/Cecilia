@@ -19,3 +19,11 @@
   - text: str | None = None
   - signature: str | None = None
   - encrypted_data: str | None = None
+
+## OpenRouterAttachmentBuilder
+
+- Retorna uma instancia de `Content` do `OpenRouter`, sendo `TextContent` | `AudioContent` | `ImageContent`
+- Chama a `R2Integration` para construir o arquivo do item (presigned URL | bytes)
+- Recebe os params:
+  - mime_type: str
+  - file_path: str
